@@ -11,6 +11,7 @@ export default function Home() {
 
       <p>学習記録や開発の記録を残していくブログです。</p>
 
+      {/* fallback → <PostList />の読み込みが始まるまでLoaderを表示 */}
       <Suspense fallback={<Loader />}>
         <PostList />
       </Suspense>

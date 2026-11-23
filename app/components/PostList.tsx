@@ -18,11 +18,10 @@ export default async function PostList() {
     <div className="mt-5">
       {posts.map((post) => (
         <div key={post.id}>
-          <Link href={`/bbs/${post.id}`}>
+          <Link href={`/post/${post.id}`}>
             <Card
               className="group hover:border border-cyan-400 transition-colors duration-300
-              hover:bg-gray-900
-              "
+              hover:bg-gray-900"
             >
               <CardHeader>
                 <CardTitle

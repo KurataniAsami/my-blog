@@ -1,4 +1,5 @@
 import { getPost } from "@/actions/post";
+import BlgDetailPage from "./BlogDetail";
 
 type Props = {
   params: Promise<{ id: string }>
@@ -12,4 +13,8 @@ export default async function BlogDetailContent({ params }: Props) {
   const post = await getPost(postId);
 
   if(!post) return <p>記事が見つかりません</p>
+
+  return (
+    <BlgDetailPage post={post} />
+  )
 }
