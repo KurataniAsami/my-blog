@@ -44,3 +44,8 @@ export async function getPost(id:number) {
 
   return post;
 }
+
+// POST
+export async function createPost(formData: FormData) {
+  
+}
