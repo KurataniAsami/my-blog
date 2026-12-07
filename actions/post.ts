@@ -47,5 +47,10 @@ export async function getPost(id:number) {
 
 // POST
 export async function createPost(formData: FormData) {
-  
+  const title = formData.get('title') as string;
+  const content = formData.get('content') as string;
+
+  if(!title || !content) {
+    return { error: 'タイトルと本文を入力してください'}
+  }
 }
