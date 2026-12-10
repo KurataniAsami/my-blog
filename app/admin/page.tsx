@@ -1,3 +1,4 @@
+import { logout } from "@/actions/auth";
 import { getPosts } from "@/actions/post";
 import {
   Card,
@@ -68,6 +69,22 @@ export default async function AdminTopPage() {
           ))}
         </Card>
       </ul>
+
+      <form action={logout}>
+        <button
+          type="submit"
+          style={{
+            backgroundColor: 'transparent',
+            border: 'none',
+            color: '#fff',
+            fontWeight: 'bold',
+            cursor: 'pointer',
+            fontSize: '16px',
+          }}
+        >
+          ログアウト
+        </button>
+      </form>
     </div>
   )
 }
