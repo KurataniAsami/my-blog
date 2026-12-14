@@ -25,12 +25,9 @@ export async function signin(formData: FormData) {
     return { error: 'メールアドレスまたはパスワードが違います' };
   }
 
-  console.log('メールアドレス一致:', email === process.env.ADMIN_EMAIL);
-  console.log('ハッシュ値の読み込み:', !!process.env.ADMIN_PASSWORD_HASH);
-
 const isValid = await bcrypt.compare(
   password, 
-  process.env.ADMIN_PASSWORD_HASH!
+  adminPasswordHash
 );
 
 console.log('パスワード一致:', isValid);
