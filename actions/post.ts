@@ -1,5 +1,9 @@
+'use server';
+
 import { prisma } from "@/libs/prisma"
-import { cacheTag } from "next/cache"
+import { verifySession } from "@/utils/session"
+import { cacheTag, updateTag } from "next/cache"
+import { redirect } from "next/navigation"
 
 // 記事一覧のGET
 export async function getPosts() {
@@ -46,11 +50,38 @@ export async function getPost(id:number) {
 }
 
 // POST
+// カテゴリー選択つける
 export async function createPost(formData: FormData) {
   const title = formData.get('title') as string;
   const content = formData.get('content') as string;
 
   if(!title || !content) {
-    return { error: 'タイトルと本文を入力してください'}
+    return;
   }
+
+  // ユーザーが.envの管理者情報と照合するかチェック
+  // ユーザーが自分だけなのでuserIdはなし
+  try {
+    const session = await verifySession();
+
+    // 有効なセッションがなければ何もしない（nullが返る)
+    if(!session) {
+      return;
+    }
+
+    await prisma.blogPost.create({
+      data: {
+        title,
+        content
+      }
+    });
+
+    // tryの中の処理がエラーになったらcatchでerror(e)を出力し、returnで終了
+  } catch (e) {
+    console.error(e);
+    return;
+  }
+
+  updateTag('posts');
+  redirect('/admin')
 }
