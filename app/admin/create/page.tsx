@@ -1,5 +1,7 @@
 // <form action={createPost}>でサーバーコンポーネントでも可
+'use client'
 
+import { useState, useActionState } from 'react';
 import { createPost } from '@/actions/post';
 import {
   Card,
@@ -16,11 +18,25 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 
+const initialState = {
+  error: '',
+};
+
 export default function CreatePostPage() {
+
+  const [categoryId, setCategoryId] = useState<string | null>(null);
+  
+  const [state, formAction, pending] = useActionState(
+    createPost,
+    initialState
+  );
+  
   const items = [
-    { label: "Light", value: "light" },
-    { label: "Dark", value: "dark" },
-    { label: "System", value: "system" },
+    // valueはテーブルのid
+    { label: "React", value: "1" },
+    { label: "TypeScript", value: "2" },
+    { label: "Nextjs", value: "3" },
+    { label: "Other", value: "4" },
   ]
 
   return (
@@ -31,8 +47,9 @@ export default function CreatePostPage() {
             <h2 className='font-bold text-xl'>新規投稿</h2>
           </CardTitle>
         </CardHeader>
+
         <CardContent>
-          <form action={createPost}>
+          <form action={formAction}>
             <div className="flex flex-col">
               <label className="mb-1" htmlFor="title">
                 タイトル
@@ -59,16 +76,30 @@ export default function CreatePostPage() {
               ></textarea>
             </div>
 
-{/* 猫 */}
-            <div>
-              <label htmlFor="content">
+            <div className='mt-3'>
+              <label htmlFor="category">
                 カテゴリー
               </label>
 
-              <Select items={items}>
+              <input
+                type="hidden"
+                name="postCategories"
+                value={categoryId ?? ''}
+              />
+
+              <Select
+                items={items}
+                value={categoryId}
+                onValueChange={(value) => {
+                  if (value !== null) {
+                    setCategoryId(value);
+                  }
+                }}
+              >
                 <SelectTrigger className="w-[180px]">
                   <SelectValue placeholder="カテゴリーを選択" />
                 </SelectTrigger>
+
                 <SelectContent>
                   <SelectGroup>
                     {items.map((item) => (
@@ -79,12 +110,21 @@ export default function CreatePostPage() {
                   </SelectGroup>
                 </SelectContent>
               </Select>
+
+              <div className='mt-2'>
+                {state.error && (
+                  <p className="text-red-500">
+                    {state.error}
+                  </p>
+                )}
+              </div>
             </div>
 
-            {/* {error && <p className="error-message">{error}</p>} */}
-            {/* バリデーションはどうする？ */}
-            <button type="submit" className="mt-5 bg-blue-500 px-4 py-2 rounded text-white">
-              投稿する
+            <button type="submit"
+              disabled={pending}
+              className="mt-5 bg-blue-500 px-4 py-2 rounded text-white"
+            >
+              {pending ? '投稿中...' : '投稿する'}
             </button>
           </form>
         </CardContent>

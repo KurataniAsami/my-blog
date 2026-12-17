@@ -5,6 +5,10 @@ import { verifySession } from "@/utils/session"
 import { cacheTag, updateTag } from "next/cache"
 import { redirect } from "next/navigation"
 
+type PostState = {
+  error: string;
+};
+
 // 記事一覧のGET
 export async function getPosts() {
   'use cache'
@@ -50,13 +54,33 @@ export async function getPost(id:number) {
 }
 
 // POST
-// カテゴリー選択つける
-export async function createPost(formData: FormData) {
+// useActionStateを用いた実装
+export async function createPost(
+  prevState: { error: string },
+  formData: FormData
+): Promise<PostState> {
+  console.log('カテゴリー:', formData.get('postCategories'));
   const title = formData.get('title') as string;
   const content = formData.get('content') as string;
 
-  if(!title || !content) {
-    return;
+  const categoryValue = formData.get('postCategories');
+
+  const postCategoryId = Number(categoryValue);
+  
+  if (typeof title !== 'string' || !title.trim()) {
+    return { error: 'タイトルを入力してください。' };
+  }
+
+  if (typeof content !== 'string' || !content.trim()) {
+    return { error: '本文を入力してください。' };
+  }
+
+  if (!categoryValue) {
+    return { error: 'カテゴリーを選択してください。' };
+  }
+
+  if (!title || !content || !postCategoryId) {
+    return { error: 'すべての項目を入力してください。' };
   }
 
   // ユーザーが.envの管理者情報と照合するかチェック
@@ -66,20 +90,29 @@ export async function createPost(formData: FormData) {
 
     // 有効なセッションがなければ何もしない（nullが返る)
     if(!session) {
-      return;
+      return { error: 'ログインしてください。' };
     }
 
     await prisma.blogPost.create({
       data: {
         title,
-        content
-      }
+        content,
+        postCategories: {
+          create: {
+            category: {
+              connect: {
+                id:  postCategoryId,
+              },
+            },
+          },
+        },
+      },
     });
 
     // tryの中の処理がエラーになったらcatchでerror(e)を出力し、returnで終了
   } catch (e) {
     console.error(e);
-    return;
+    return { error: '記事の作成に失敗しました。' };
   }
 
   updateTag('posts');

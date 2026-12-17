@@ -73,6 +73,7 @@ export default async function AdminTopPage() {
       <form action={logout}>
         <button
           type="submit"
+          className="border border-white m-5"
           style={{
             backgroundColor: 'transparent',
             border: 'none',
