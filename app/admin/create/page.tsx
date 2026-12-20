@@ -1,4 +1,3 @@
-// <form action={createPost}>でサーバーコンポーネントでも可
 'use client'
 
 import { useState, useActionState } from 'react';

@@ -59,7 +59,6 @@ export async function createPost(
   prevState: { error: string },
   formData: FormData
 ): Promise<PostState> {
-  console.log('カテゴリー:', formData.get('postCategories'));
   const title = formData.get('title') as string;
   const content = formData.get('content') as string;
 
@@ -116,5 +115,28 @@ export async function createPost(
   }
 
   updateTag('posts');
+  redirect('/admin')
+}
+
+// 更新
+export async function updatePost(formData: FormData) {
+  const id = Number(formData.get('id'));
+
+  const title = formData.get('title') as string;
+  const content = formData.get('content') as string;
+
+  await prisma.blogPost.update({
+    where: {
+      id,
+    },
+    data: {
+      title,
+      content,
+    },
+  });
+
+  updateTag('posts');
+  updateTag('post-${id}');
+
   redirect('/admin')
 }
