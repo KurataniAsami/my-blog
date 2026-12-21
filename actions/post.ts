@@ -59,6 +59,7 @@ export async function createPost(
   prevState: { error: string },
   formData: FormData
 ): Promise<PostState> {
+  // formDataでフォームの入力内容を受け取る。 getでそれを取り出す
   const title = formData.get('title') as string;
   const content = formData.get('content') as string;
 
@@ -66,6 +67,8 @@ export async function createPost(
 
   const postCategoryId = Number(categoryValue);
   
+  // フォームの入力内容をチェックする
+  // 正常の場合はDBへ保存処理を実行しリダイレクト、 エラーの場合はerrorを返す
   if (typeof title !== 'string' || !title.trim()) {
     return { error: 'タイトルを入力してください。' };
   }
@@ -119,7 +122,10 @@ export async function createPost(
 }
 
 // 更新
-export async function updatePost(formData: FormData) {
+export async function updatePost(
+  prevState: { error: string },
+  formData: FormData
+): Promise<PostState> {
   const id = Number(formData.get('id'));
 
   const title = formData.get('title') as string;

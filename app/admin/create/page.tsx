@@ -24,10 +24,21 @@ const initialState = {
 export default function CreatePostPage() {
 
   const [categoryId, setCategoryId] = useState<string | null>(null);
+
+  // 処理の流れ
+  // ① useActionStateにcreatePostを渡す。
+  // ② useActionStateがフォーム送信用のformActionを作る。
+  // ③ ユーザーが送信ボタンを押す。
+  // ④ createPost が実行される。
+  // ⑤ createPostの戻り値がstateに格納される。
   
+  // useActionState: Reactでフォーム送信などのActionの実行結果を管理するためのHook
+  // state: createPost から返された値を受け取る
+  // formAction: フォームのactionに渡す関数
+  // pending: Actionが実行中かどうかを表すBoolean値
   const [state, formAction, pending] = useActionState(
-    createPost,
-    initialState
+    createPost,    // フォーム送信時に実行する関数
+    initialState   // Actionを初めて実行する前の初期状態
   );
   
   const items = [
@@ -120,7 +131,7 @@ export default function CreatePostPage() {
             </div>
 
             <button type="submit"
-              disabled={pending}
+              disabled={pending}  // 投稿中はボタンを無効化
               className="mt-5 bg-blue-500 px-4 py-2 rounded text-white"
             >
               {pending ? '投稿中...' : '投稿する'}

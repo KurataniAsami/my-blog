@@ -28,43 +28,45 @@ export default async function AdminTopPage() {
         <Card className="border border-gray-700 bg-gray-900">
           {posts.map((post) => (
             <li key={post.id}>
-              <Link href={`/post/${post.id}`}>
-                <div className="group flex items-center justify-between
-                  p-4 hover:bg-gray-800 transition-colors duration-300
-                   border-b"
-                >
-                  {/* 記事タイトル */}
-                  <div className="flex items-center">
-                    <div className="w-[200px]">
-                      <p className="text-white font-bold text-xl
-                        group-hover:text-cyan-400 transition-colors duration-200"
+              <div className="group flex items-center justify-between
+                p-4 hover:bg-gray-800 transition-colors duration-300
+                  border-b"
+              >
+                {/* 記事タイトル */}
+                <div className="flex items-center">
+                  <Link
+                    href={`/post/${post.id}`}
+                    className="w-[200px]">
+                    <p className="text-white font-bold text-xl
+                      group-hover:text-cyan-400 transition-colors duration-200"
+                    >
+                      {post.title}
+                    </p>
+                  </Link>
+
+                  {/* カテゴリー */}
+                  <div className="flex flex-wrap gap-2 mt-2">
+                    {post.postCategories.map((item) => (
+                      <span
+                        key={item.id}
+                        className="text-xs font-mono font-bold
+                        text-purple-500 border border-purple-500
+                        px-2 py-1"
                       >
-                        {post.title}
-                      </p>
-                    </div>
-
-                    {/* カテゴリー */}
-                    <div className="flex flex-wrap gap-2 mt-2">
-                      {post.postCategories.map((item) => (
-                        <span
-                          key={item.id}
-                          className="text-xs font-mono font-bold
-                          text-purple-500 border border-purple-500
-                          px-2 py-1"
-                        >
-                          #{item.category.name}
-                        </span>
-                      ))}
-                    </div>
+                        #{item.category.name}
+                      </span>
+                    ))}
                   </div>
-
-                  {/* 編集 */}
-                  <span className="text-gray-300 text-sm
-                    border border-gray-300 rounded px-2 py-1">
-                    編集
-                  </span>
                 </div>
-              </Link>
+
+                {/* 編集 */}
+                <div className="text-gray-300 text-sm
+                  border border-gray-300 rounded px-2 py-1">
+                  <Link href={`/admin/post/${post.id}/edit`}>
+                    編集
+                  </Link>
+                </div>
+              </div>
             </li>
           ))}
         </Card>
